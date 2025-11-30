@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Докуметы</dataPath>
+			<field>Докуметы</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Докуметы</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ЗаказТоваровТабНоменклатура.Ссылка КАК Докуметы
+ИЗ
+	Документ.ЗаказТоваров.ТабНоменклатура КАК ЗаказТоваровТабНоменклатура
+ГДЕ
+	ЗаказТоваровТабНоменклатура.Номенклатура = &amp;Номенклатура
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ПоступлениеТоваровИУслугТабНоменклатура.Ссылка
+ИЗ
+	Документ.ПоступлениеТоваровИУслуг.ТабНоменклатура КАК ПоступлениеТоваровИУслугТабНоменклатура
+ГДЕ
+	ПоступлениеТоваровИУслугТабНоменклатура.Номенклатура = &amp;Номенклатура
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	СчетНаОплатуТабНоменклатура.Ссылка
+ИЗ
+	Документ.СчетНаОплату.ТабНоменклатура КАК СчетНаОплатуТабНоменклатура
+ГДЕ
+	СчетНаОплатуТабНоменклатура.Номенклатура = &amp;Номенклатура
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РеализацияТоваровТабНоменклатура.Ссылка
+ИЗ
+	Документ.РеализацияТоваров.ТабНоменклатура КАК РеализацияТоваровТабНоменклатура
+ГДЕ
+	РеализацияТоваровТабНоменклатура.Номенклатура = &amp;Номенклатура
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РеализацияУслугТабНоменклатура.Ссылка
+ИЗ
+	Документ.РеализацияУслуг.ТабНоменклатура КАК РеализацияУслугТабНоменклатура
+ГДЕ
+	РеализацияУслугТабНоменклатура.Номенклатура = &amp;Номенклатура
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РеализацияТоваровИУслугТабТовары.Ссылка
+ИЗ
+	Документ.РеализацияТоваровИУслуг.ТабТовары КАК РеализацияТоваровИУслугТабТовары
+ГДЕ
+	РеализацияТоваровИУслугТабТовары.Номенклатура = &amp;Номенклатура
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РеализацияТоваровИУслугТабУслуги.Ссылка
+ИЗ
+	Документ.РеализацияТоваровИУслуг.ТабУслуги КАК РеализацияТоваровИУслугТабУслуги
+ГДЕ
+	РеализацияТоваровИУслугТабУслуги.Номенклатура = &amp;Номенклатура</query>
+	</dataSet>
+	<parameter>
+		<name>Номенклатура</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Номенклатура</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Номенклатура</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Докуметы</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Номенклатура</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>d448b034-c997-4b49-b848-f61a6d062bf2</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Арктика</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
